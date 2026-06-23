@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Made For You | Happy Birthday Charitha Sri</title>
+  <meta name="description" content="A cinematic, interactive birthday experience built with love for Charitha Sri.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Ambient Glow Blobs -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Skyline Silhouette Overlay -->
+  <div class="skyline-overlay">
+    <svg viewBox="0 0 1440 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,250 L0,220 L12,220 L12,205 L24,205 L24,220 L36,220 L36,170 L54,170 L54,220 L66,220 L66,130 L84,130 L84,220 L96,220 L96,160 L108,160 L108,220 L120,220 L120,185 L132,185 L132,220 L150,220 L150,140 L168,140 L168,220 L186,220 L186,95 L204,95 L204,220 L222,220 L222,175 L234,175 L234,220 L246,220 L246,120 L258,120 L258,95 L270,95 L270,120 L282,120 L282,220 L300,220 L300,195 L318,195 L318,220 L336,220 L336,155 L354,155 L354,220 L372,220 L372,80 L390,80 L390,220 L408,220 L408,165 L420,165 L420,220 L432,220 L432,135 L450,135 L450,220 L468,220 L468,190 L486,190 L486,220 L504,220 L504,110 L522,110 L522,220 L534,220 L534,150 L546,150 L546,220 L558,220 L558,70 L576,70 L576,220 L594,220 L594,180 L612,180 L612,220 L630,220 L630,130 L648,130 L648,220 L660,220 L660,195 L672,195 L672,220 L684,220 L684,100 L702,100 L702,220 L720,220 L720,150 L738,150 L738,220 L756,220 L756,75 L774,75 L774,220 L792,220 L792,165 L810,165 L810,220 L828,220 L828,120 L846,120 L846,220 L858,220 L858,190 L870,190 L870,220 L882,220 L882,85 L900,85 L900,220 L918,220 L918,170 L936,170 L936,220 L954,220 L954,145 L972,145 L972,220 L990,220 L990,95 L1008,95 L1008,220 L1026,220 L1026,175 L1038,175 L1038,220 L1050,220 L1050,115 L1068,115 L1068,220 L1086,220 L1086,185 L1104,185 L1104,220 L1122,220 L1122,65 L1140,65 L1140,220 L1158,220 L1158,150 L1176,150 L1176,220 L1194,220 L1194,100 L1212,100 L1212,220 L1230,220 L1230,175 L1242,175 L1242,220 L1254,220 L1254,125 L1272,125 L1272,220 L1290,220 L1290,190 L1308,190 L1308,220 L1326,220 L1326,80 L1344,80 L1344,220 L1362,220 L1362,160 L1380,160 L1380,220 L1398,220 L1398,110 L1416,110 L1416,220 L1428,220 L1428,195 L1440,195 L1440,250 Z"/>
+    </svg>
+  </div>
+
+  <!-- Global Audio Control Widget -->
+  <div class="global-audio-widget" id="global-audio-widget">
+    <button class="music-toggle-btn" id="music-toggle" aria-label="Toggle Background Music">
+      <svg class="volume-icon" viewBox="0 0 24 24" width="20" height="20">
+        <!-- Volume SVG path injected by JS -->
+      </svg>
+    </button>
+    <input type="range" class="music-volume-slider" id="music-volume" min="0" max="1" step="0.05" value="0.5" aria-label="Volume Slider">
+  </div>
+
+  <!-- Main Scene Container -->
+  <div class="scene-container">
+
+    <!-- ==========================================
+         SECTION 1 — OPENING SCREEN
+         ========================================== -->
+    <section class="scene" data-scene="1" id="scene-opening">
+      <div class="typewriter-container">
+        <h1 class="typewriter-line name-reveal">Happy Birthday, Charitha.</h1>
+        <p class="typewriter-line">This isn’t just a website.</p>
+        <p class="typewriter-line">It’s a collection of moments, thoughts, and little things that started reminding me of you.</p>
+      </div>
+      <button class="enter-experience-btn" id="opening-enter-btn">✨ Enter</button>
+      <div class="opening-subtext" id="opening-subtext">Proceed responsibly, Madam Garu.</div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2 — THINGS THAT ARE VERY YOU
+         ========================================== -->
+    <section class="scene" data-scene="2">
+      <div class="glass-card">
+        <h2 class="serif-title">Things That Are <span class="gold-text">Very You</span></h2>
+        <p class="card-desc">Tapped cards reveal little truths I've gathered about you.</p>
+        
+        <div class="notes-grid" id="scene-2-cards">
+          <div class="note-card-container" data-card="mumbai">
+            <div class="note-card">
+              <div class="note-front">
+                <span class="card-icon">🏙️</span>
+                <span class="card-hint">Mumbai Vibe</span>
+              </div>
+              <div class="note-back">
+                Mumbai isn't just your favorite city. It’s practically a core personality trait of yours.
+              </div>
+            </div>
+          </div>
+          
+          <div class="note-card-container" data-card="stubborn">
+            <div class="note-card">
+              <div class="note-front">
+                <span class="card-icon">😤</span>
+                <span class="card-hint">The Will</span>
+              </div>
+              <div class="note-back">
+                You’re stubborn in a very specific way that genuinely deserves scientific study.
+              </div>
+            </div>
+          </div>
+
+          <div class="note-card-container" data-card="caring">
+            <div class="note-card">
+              <div class="note-front">
+                <span class="card-icon">🤍</span>
+                <span class="card-hint">Quiet Heart</span>
+              </div>
+              <div class="note-back">
+                You care so much more than you ever let people notice on the surface.
+              </div>
+            </div>
+          </div>
+
+          <div class="note-card-container" data-card="talks">
+            <div class="note-card">
+              <div class="note-front">
+                <span class="card-icon">💬</span>
+                <span class="card-hint">Conversations</span>
+              </div>
+              <div class="note-back">
+                You have this natural way of making completely random chats feel incredibly important.
+              </div>
+            </div>
+          </div>
+
+          <div class="note-card-container" data-card="chaos">
+            <div class="note-card">
+              <div class="note-front">
+                <span class="card-icon">⚡</span>
+                <span class="card-hint">Dual Energy</span>
+              </div>
+              <div class="note-back">
+                You somehow manage to be the absolute height of chaos and complete comfort at the same time.
+              </div>
+            </div>
+          </div>
+
+          <div class="note-card-container" data-card="dreams">
+            <div class="note-card">
+              <div class="note-front">
+                <span class="card-icon">✨</span>
+                <span class="card-hint">The Horizon</span>
+              </div>
+              <div class="note-back">
+                You dream far bigger than you ever admit out loud, striving for an independent future.
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <button class="next-scene-btn" id="next-btn-2" data-next="3">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3 — SMALL THINGS I’VE REALIZED
+         ========================================== -->
+    <section class="scene" data-scene="3">
+      <div class="glass-card">
+        <h2 class="serif-title">Small Things <span class="gold-text">I’ve Realized</span></h2>
+        <p class="card-desc">Some quiet thoughts that stayed in my head...</p>
+        
+        <div class="realizations-container" id="scene-3-bubbles">
+          <div class="realization-bubble">
+            <p>Some people slowly become a part of your daily routine before you even get a chance to notice.</p>
+          </div>
+          <div class="realization-bubble">
+            <p>Some people have this subtle habit of making completely ordinary days feel a little less ordinary.</p>
+          </div>
+          <div class="realization-bubble">
+            <p>Some people become important to you without ever asking for formal permission first.</p>
+          </div>
+          <div class="realization-bubble">
+            <p>Some people leave a much bigger impact on your thoughts than they’ll ever really know.</p>
+          </div>
+          <div class="realization-bubble">
+            <p>And every single moment that became special in my routine was special because you were a part of it.</p>
+          </div>
+        </div>
+
+        <button class="next-scene-btn" id="next-btn-3" data-next="4">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4 — IF YOU MOVED TO MUMBAI TOMORROW
+         ========================================== -->
+    <section class="scene" data-scene="4">
+      <div class="glass-card">
+        <h2 class="serif-title">If You Moved to <span class="gold-text">Mumbai Tomorrow</span></h2>
+        <p class="card-desc">An interactive fantasy mapping your future city highlights. Tap the landmarks to explore.</p>
+        
+        <div class="mumbai-map-container" id="mumbai-map">
+          <!-- Stylized Map Gradients -->
+          <div class="mumbai-map-bg"></div>
+          
+          <div class="mumbai-hotspots">
+            <!-- Pin 1: Cafe -->
+            <div class="hotspot-pin" style="top: 30%; left: 25%;" data-spot="cafe">
+              <div class="pin-ripple"></div>
+              <div class="pin-dot"></div>
+              <span class="pin-label">Cafe Vibe</span>
+            </div>
+
+            <!-- Pin 2: Marine Drive -->
+            <div class="hotspot-pin" style="top: 75%; left: 35%;" data-spot="marine">
+              <div class="pin-ripple"></div>
+              <div class="pin-dot"></div>
+              <span class="pin-label">Marine Drive</span>
+            </div>
+
+            <!-- Pin 3: Train -->
+            <div class="hotspot-pin" style="top: 45%; left: 60%;" data-spot="train">
+              <div class="pin-ripple"></div>
+              <div class="pin-dot"></div>
+              <span class="pin-label">Local Train</span>
+            </div>
+
+            <!-- Pin 4: Realization -->
+            <div class="hotspot-pin" style="top: 15%; left: 75%;" data-spot="moving">
+              <div class="pin-ripple"></div>
+              <div class="pin-dot"></div>
+              <span class="pin-label">Home Realization</span>
+            </div>
+
+            <!-- Pin 5: Nightwalk -->
+            <div class="hotspot-pin" style="top: 80%; left: 68%;" data-spot="nightwalk">
+              <div class="pin-ripple"></div>
+              <div class="pin-dot"></div>
+              <span class="pin-label">Night Promenade</span>
+            </div>
+
+            <!-- Pin 6: Shopping -->
+            <div class="hotspot-pin" style="top: 55%; left: 15%;" data-spot="shopping">
+              <div class="pin-ripple"></div>
+              <div class="pin-dot"></div>
+              <span class="pin-label">Colaba Bargaining</span>
+            </div>
+          </div>
+
+          <!-- Slide up Modal for detail reveal -->
+          <div class="mumbai-modal" id="mumbai-detail-modal">
+            <button class="mumbai-modal-close" aria-label="Close Modal">&times;</button>
+            <h3 class="mumbai-modal-title">Moment title</h3>
+            <p class="mumbai-modal-desc">Moment desc</p>
+          </div>
+        </div>
+
+        <button class="next-scene-btn" id="next-btn-4" data-next="5">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5 — MEMORY CAPSULES
+         ========================================== -->
+    <section class="scene" data-scene="5">
+      <div class="glass-card">
+        <h2 class="serif-title">Memory <span class="gold-text">Capsules</span></h2>
+        <p class="card-desc">Turn the dial to dispense a tiny capsule containing a stored memory scroll. (Collect at least 3)</p>
+        
+        <div class="machine-layout">
+          <!-- Vending Machine Container -->
+          <div class="machine-container">
+            <div class="machine-body">
+              <div class="machine-glass">
+                <div class="capsules-chamber">
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                  <div class="capsule-item"></div>
+                </div>
+              </div>
+              <div class="machine-panel">
+                <div class="dial-container">
+                  <div class="machine-dial" id="capsule-dial"></div>
+                  <div class="dial-prompt">Turn</div>
+                </div>
+                <div class="dispenser-slot">
+                  <div class="dropped-capsule" id="dropped-capsule-item"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Memory Parchment Note Box -->
+          <div class="capsule-note-box">
+            <div class="capsule-scroll" id="capsule-memory-scroll">
+              <p class="scroll-text">Capsule content will unfold here...</p>
+              <div class="capsule-scroll-hint">Tap capsule to open</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="next-scene-btn" id="next-btn-5" data-next="6">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 6 — DIFFERENT VERSIONS OF YOU
+         ========================================== -->
+    <section class="scene" data-scene="6">
+      <div class="glass-card">
+        <h2 class="serif-title">Different Versions <span class="gold-text">Of You</span></h2>
+        <p class="card-desc">A safe corner built for whatever state of mind you are currently in. (View at least 3)</p>
+        
+        <div class="versions-layout">
+          <div class="versions-tabs" id="scene-6-tabs">
+            <button class="version-tab-btn active" data-ver="happy">If you’re happy</button>
+            <button class="version-tab-btn" data-ver="tired">If you’re tired</button>
+            <button class="version-tab-btn" data-ver="stressed">If you’re stressed</button>
+            <button class="version-tab-btn" data-ver="doubting">If you’re doubting yourself</button>
+            <button class="version-tab-btn" data-ver="excited">If you’re excited</button>
+            <button class="version-tab-btn" data-ver="missing">If you’re missing Mumbai</button>
+            <button class="version-tab-btn" data-ver="heavy">If life feels heavy</button>
+          </div>
+
+          <div class="version-content-box" id="scene-6-panes">
+            <!-- Pane 1: Happy -->
+            <div class="version-text-pane active" data-ver="happy">
+              <h3 class="version-title">Keep Shining</h3>
+              <p class="version-message">When you're happy, it shows. You have this light, mischievous energy that lifts the whole room. Enjoy it, live in it, and don't let anyone dim it.</p>
+            </div>
+
+            <!-- Pane 2: Tired -->
+            <div class="version-text-pane" data-ver="tired">
+              <h3 class="version-title">Rest Fully</h3>
+              <p class="version-message">It is okay to slow down. You put so much energy into being strong, but even the strongest hearts need to recharge. The world can wait. Take a break today.</p>
+            </div>
+
+            <!-- Pane 3: Stressed -->
+            <div class="version-text-pane" data-ver="stressed">
+              <h3 class="version-title">Breathe In</h3>
+              <p class="version-message">You are dealing with a lot, but you have handled everything that has come your way before. Don't look at the entire staircase right now. Just take one single step at a time.</p>
+            </div>
+
+            <!-- Pane 4: Doubting -->
+            <div class="version-text-pane" data-ver="doubting">
+              <h3 class="version-title">You Are Capable</h3>
+              <p class="version-message">Self-doubt is normal for dreamers, but don't let it lie to you. Look at how far you have already come. You are soft but you are incredibly strong. You've got this.</p>
+            </div>
+
+            <!-- Pane 5: Excited -->
+            <div class="version-text-pane" data-ver="excited">
+              <h3 class="version-title">Go Conquer</h3>
+              <p class="version-message">I love this version. Hold on to that spark! Go conquer the world, Madam Garu! Take that excitement and direct it fully into making your dreams happen.</p>
+            </div>
+
+            <!-- Pane 6: Missing Mumbai -->
+            <div class="version-text-pane" data-ver="missing">
+              <h3 class="version-title">The City Waits</h3>
+              <p class="version-message">Mumbai isn't going anywhere. The skyline, the Marine Drive promenade, the late night lights—they are waiting for you. Treat this phase as preparation for your big entrance.</p>
+            </div>
+
+            <!-- Pane 7: Heavy -->
+            <div class="version-text-pane" data-ver="heavy">
+              <h3 class="version-title">I'm Here</h3>
+              <p class="version-message">When things get dark, remember you don't have to carry the weight alone. Some people appreciate you deeply, and we are holding space for you. You are seen, and you are valued.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="next-scene-btn" id="next-btn-6" data-next="7">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 7 — THROUGH MY IMAGINATION
+         ========================================== -->
+    <section class="scene" data-scene="7">
+      <!-- Intro envelope page -->
+      <div class="glass-card" id="imagination-intro">
+        <h2 class="serif-title">Through My <span class="gold-text">Imagination</span></h2>
+        <p class="card-desc">I wanted to show you something... Tap the sealed envelope below.</p>
+        
+        <div class="imagination-letter-card" id="folded-note-envelope">
+          <div class="folded-note">
+            <div class="note-flap"></div>
+            <div class="note-wax-seal"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letter modal popup -->
+      <div class="letter-overlay" id="imagination-note-modal">
+        <div class="parchment-letter">
+          <p>I wanted to put your photos here.</p>
+          <p>But then I remembered I have exactly zero access to them — as requested, very strictly, very professionally. So unfortunately, my highly successful secret-photo-collection career ended before it even began.</p>
+          <p>But then I thought maybe that was okay. Because photos only show how someone looks. And somehow, that never felt like enough.</p>
+          <p>So these aren't really pictures of you. They're little pieces of how you feel in my head. A little city light. A little chaos. A little softness. A little magic.</p>
+          <button class="parchment-close-btn">Open Gallery</button>
+        </div>
+      </div>
+
+      <!-- Gallery scene grid -->
+      <div class="imagination-gallery-scene" id="imagination-gallery">
+        <h2 class="serif-title">The <span class="gold-text">Gallery</span></h2>
+        <p class="card-desc">How you exist in my imagination. (Custom generated artwork)</p>
+        
+        <div class="gallery-grid">
+          <div class="gallery-card" data-title="Lantern Dreamer" data-desc="A representation of your dreams—glowing golden lights floating into a vast purple sky, warming up the night.">
+            <div class="gallery-card-art-placeholder">
+              <img src="assets/lantern_dreamer.png" alt="Lantern Dreamer" class="gallery-card-img">
+            </div>
+            <span class="gallery-card-tag">Dreamer</span>
+            <span class="gallery-card-label">Lantern Dreamer</span>
+          </div>
+
+          <div class="gallery-card" data-title="City Light Charitha" data-desc="You, looking out at the glittering lights of Mumbai. A city that exists not just on a map, but inside your goals.">
+            <div class="gallery-card-art-placeholder">
+              <img src="assets/city_lights.png" alt="City Lights" class="gallery-card-img">
+            </div>
+            <span class="gallery-card-tag">Mumbai Glow</span>
+            <span class="gallery-card-label">City Light Charitha</span>
+          </div>
+
+          <div class="gallery-card" data-title="Future Mumbai Girl" data-desc="Walking confidently in your future, independent, strong, and finding your own path under the neon lights.">
+            <div class="gallery-card-art-placeholder">
+              <img src="assets/future_girl.png" alt="Future Mumbai Girl" class="gallery-card-img">
+            </div>
+            <span class="gallery-card-tag">Independent</span>
+            <span class="gallery-card-label">Future Mumbai Girl</span>
+          </div>
+
+          <div class="gallery-card" data-title="Soft Chaos Energy" data-desc="That sweet, cozy, and mischievous vibe of yours. A little childish Shin-chan playfulness mixed with deep warmth.">
+            <div class="gallery-card-art-placeholder">
+              <img src="assets/soft_chaos.png" alt="Soft Chaos" class="gallery-card-img">
+            </div>
+            <span class="gallery-card-tag">Comfort</span>
+            <span class="gallery-card-label">Soft Chaos Energy</span>
+          </div>
+
+          <div class="gallery-card" data-title="Main Character, Obviously" data-desc="Because in the story of your life, you are the leading role. Starry skies, city lights, and magic all align for you.">
+            <div class="gallery-card-art-placeholder">
+              <img src="assets/main_character.png" alt="Main Character" class="gallery-card-img">
+            </div>
+            <span class="gallery-card-tag">Narrative</span>
+            <span class="gallery-card-label">Main Character, Obviously</span>
+          </div>
+        </div>
+        
+        <!-- Gallery Image Zoom Modal -->
+        <div class="letter-overlay" id="gallery-zoom-modal">
+          <div class="parchment-letter zoom-modal-card" style="background: rgba(15, 8, 30, 0.95); color: var(--text-light); max-width: 520px; text-align: center; border-color: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 30px rgba(0,0,0,0.5);">
+            <img id="zoom-modal-img" src="" alt="Gallery Art" style="width: 100%; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); max-height: 50vh; object-fit: contain;">
+            <h3 id="zoom-modal-title" class="serif-title gold-text" style="font-size: 1.5rem; margin-bottom: 8px;">Title</h3>
+            <p id="zoom-modal-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; font-family: var(--font-sans); font-style: normal;">Description</p>
+            <button class="parchment-close-btn" id="close-zoom-btn" style="background: linear-gradient(135deg, var(--highlight-gold), var(--highlight-orange)); color: var(--bg-dark-1); font-weight: bold; border-radius: 20px; padding: 10px 30px;">Close</button>
+          </div>
+        </div>
+        
+        <button class="next-scene-btn" id="next-btn-7" data-next="8">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 8 — SPECIAL SCREENING
+         ========================================== -->
+    <section class="scene" data-scene="8">
+      <div class="glass-card">
+        <h2 class="serif-title">A Small Birthday <span class="gold-text">Screening</span></h2>
+        <p class="card-desc">For Charitha Sri. Tap play to view.</p>
+        
+        <div class="theater-frame">
+          <div class="screen-gasp">
+            <video class="theater-video" id="theater-video-player" controls preload="metadata" style="display: none;"></video>
+            
+            <!-- Cinematic Suriya Wishes Screen -->
+            <div class="suriya-wish-screen" id="suriya-wish-screen">
+              <div class="suriya-wish-bg-blur"></div>
+              <div class="suriya-wish-bg-fg"></div>
+              <div class="suriya-wish-overlay"></div>
+              <div class="suriya-wish-content">
+                <button class="suriya-play-btn" id="suriya-play-btn">
+                  🎬 Watch Suriya's Message
+                </button>
+                <div class="suriya-subtitle-box" id="suriya-subtitle-box">
+                  <p class="suriya-subtitle-text" id="suriya-subtitle-text"></p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Fallback if file not added yet -->
+            <div class="fallback-video-placeholder" id="theater-fallback" style="display: none;">
+              <span class="fallback-icon">🎬</span>
+              <p>Special screening media file is loaded from configuration.<br>We are ready to play whenever you insert the file.</p>
+              <button class="fallback-btn">Proceed Anyway</button>
+            </div>
+          </div>
+        </div>
+        
+        <p class="screening-subtext">Some surprises deserve their own screen time.</p>
+        <button class="next-scene-btn" id="next-btn-8" data-next="9">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 9 — THE FUTURE QUESTION
+         ========================================== -->
+    <section class="scene" data-scene="9">
+      <div class="glass-card future-card">
+        <h2 class="serif-title">A Question for <span class="gold-text">The Future</span></h2>
+        <p class="card-desc">If life keeps moving the way it does… can I stay in your future too?</p>
+        
+        <div class="button-dock">
+          <button class="future-btn btn-yes" id="btn-yes-9">Yes</button>
+          <button class="future-btn btn-no" id="btn-no-9">No</button>
+        </div>
+        <p class="no-toast" id="no-toast-9">That feels like the wrong answer.</p>
+        
+        <button class="next-scene-btn" id="next-btn-9" data-next="10">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 10 — BIRTHDAY LETTER / PASSWORD UNLOCK
+         ========================================== -->
+    <section class="scene" data-scene="10">
+      <div class="glass-card">
+        <h2 class="serif-title">Unlocking The <span class="gold-text">Message</span></h2>
+        <p class="card-desc">An intimate letter waiting for you. Enter the password key to unlock.</p>
+        
+        <div class="unlock-wrapper">
+          <div class="unlock-input-section" id="unlock-input-section">
+            <div class="passcode-display" id="passcode-box">
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+              <div class="passcode-dot"></div>
+            </div>
+            <p class="padlock-hint">Hint: The answer has been yours since the beginning.</p>
+            
+            <div class="keypad-grid" id="keypad-box">
+              <button class="keypad-btn" data-key="1">1</button>
+              <button class="keypad-btn" data-key="2">2</button>
+              <button class="keypad-btn" data-key="3">3</button>
+              <button class="keypad-btn" data-key="4">4</button>
+              <button class="keypad-btn" data-key="5">5</button>
+              <button class="keypad-btn" data-key="6">6</button>
+              <button class="keypad-btn" data-key="7">7</button>
+              <button class="keypad-btn" data-key="8">8</button>
+              <button class="keypad-btn" data-key="9">9</button>
+              <button class="keypad-btn" data-key="clear">C</button>
+              <button class="keypad-btn" data-key="0">0</button>
+              <button class="keypad-btn" data-key="back">&larr;</button>
+            </div>
+          </div>
+
+          <!-- Unlocked Envelope container -->
+          <div class="envelope-container" id="birthday-envelope-wrapper">
+            <div class="letter-envelope">
+              <div class="envelope-flap-top"></div>
+              <div class="envelope-paper-preview">
+                <span>Dear Charitha,</span>
+                <span style="font-size: 0.8rem; margin-top: 10px; font-weight: normal;">Tap to open envelope</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthday Letter Overlay -->
+        <div class="letter-overlay" id="birthday-letter-modal">
+          <div class="parchment-letter">
+            <p>Dear Charitha,</p>
+            <p>Happy 21st Birthday!</p>
+            <p>I wanted to make something unique for you. Not just a standard birthday card, and definitely not a generic piece of template text. I wanted to build something that feels completely like you—full of Mumbai lights, floating lanterns, small thoughts, and soft comfort.</p>
+            <p>Over the conversations we've shared, I've noticed so much about you. The way you dream about an independent life, the stubborn strength you hold, the quiet way you care for people, and how you manage to bring brightness and laughter into simple discussions. You have this quality that makes ordinary interactions feel special.</p>
+            <p>This website wasn't created to impress you. It was made because some people become important in a way that quietly changes things. And once that happens, making something ordinary never really feels like enough.</p>
+            <p>I hope this year brings you closer to everything you hope for. May you find yourself walking Marine Drive knowing you are exactly where you belong. Happy birthday, Charitha.</p>
+            <button class="parchment-close-btn">Close Letter</button>
+          </div>
+        </div>
+
+        <button class="next-scene-btn" id="next-btn-10" data-next="11">Continue <span class="arrow">→</span></button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 11 — GRAND CAKE FINALE
+         ========================================== -->
+    <section class="scene" data-scene="11">
+      <div class="glass-card cake-scene-card">
+        <h2 class="serif-title">One Last Thing <span class="gold-text">Before You Go</span></h2>
+        <p class="card-desc">Make a wish.</p>
+        
+        <div class="cake-wrapper">
+          <div class="cake-container">
+            <!-- Candles container -->
+            <div class="cake-candles">
+              <div class="candle-wrapper"><div class="candle-flame"></div></div>
+              <div class="candle-wrapper" style="margin-top: -5px;"><div class="candle-flame"></div></div>
+              <div class="candle-wrapper"><div class="candle-flame"></div></div>
+            </div>
+            <!-- Cake body -->
+            <div class="cake-layer">
+              <div class="cake-frosting"></div>
+              <div class="cake-cream-drips">
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+                <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+              </div>
+              <div class="cake-writing">Charitha Sri</div>
+            </div>
+            <!-- Stand -->
+            <div class="cake-stand"></div>
+          </div>
+        </div>
+        
+        <button class="enter-experience-btn visible" id="blow-candles-btn" style="opacity: 1; pointer-events: all; margin-top: 15px;">✨ Blow the candles</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 12 — CANDLE BLOW CLIMAX PLACEHOLDER
+         ========================================== -->
+    <section class="scene" data-scene="12" id="scene-climax">
+      <!-- This scene holds the transition, canvas spark texts spawn here -->
+    </section>
+
+    <!-- ==========================================
+         SECTION 13 — FINAL EMOTIONAL MESSAGE
+         ========================================== -->
+    <section class="scene" data-scene="13" id="scene-ending">
+      <div class="glass-card">
+        <div class="final-text-container" id="scene-13-messages">
+          <p class="final-text-line">This wasn’t made to impress you.</p>
+          <p class="final-text-line">It was made because some people deserve something made only for them.</p>
+          <p class="final-text-line">Thank you for every conversation. Every laugh.</p>
+          <p class="final-text-line">Every random moment that stayed longer than it should have.</p>
+          <p class="final-text-line">Every moment that became special was special because you were part of it.</p>
+          <p class="final-text-line">And for being one of the easiest people to care about.</p>
+          <p class="final-text-line title gold-text">Happy Birthday, Charitha.</p>
+        </div>
+
+        <div class="wish-card" id="scene-13-wishes">
+          <p>May your dreams become plans.</p>
+          <p>May your plans become reality.</p>
+          <p>May Mumbai welcome you the way you’ve always imagined.</p>
+          <p>May your life become everything you’ve quietly hoped for.</p>
+          <p>And may you always know how deeply appreciated you are.</p>
+        </div>
+
+        <div class="mumbai-waiting-line" id="mumbai-waiting-line">
+          🌃 Mumbai is waiting.
+        </div>
+        
+        <button class="enter-experience-btn" id="restart-journey-btn" style="margin-top: 30px; display: inline-block; opacity: 0; transform: translateY(20px); transition: all 1s ease; pointer-events: none;">✨ Restart Journey</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Global watermark footer -->
+  <footer class="global-footer">Specially made for Madam Garu🤍</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
