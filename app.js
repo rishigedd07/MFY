@@ -1112,14 +1112,14 @@ function setupScene7() {
 // Each line has a [startTime, endTime] in seconds to match the art.m4a audio.
 // Adjust these timestamps to match the actual audio pacing.
 const SURIYA_WISH_LINES = [
-  { text: "Anbulla Charitha... (Madam Garu)",                                               start: 0,    end: 4.0  },
-  { text: "I heard today is your 21st birthday.",                                           start: 4.0,  end: 8.0  },
-  { text: "I hear you love Mumbai deeply, and dream of a strong, independent life.",         start: 8.0,  end: 14.0 },
-  { text: "Chasing your dreams in a big city takes courage. You have that strength.",        start: 14.0, end: 20.0 },
-  { text: "'Success is not about what you achieve, it's about who you become.'",            start: 20.0, end: 27.0 },
-  { text: "Keep smiling, keep dreaming, and may Mumbai welcome you as you always imagined.",start: 27.0, end: 34.0 },
-  { text: "Have a beautiful year ahead, Charitha. Stay stubborn, stay you.",                start: 34.0, end: 40.0 },
-  { text: "Happy Birthday! 🎂",                                                             start: 40.0, end: 44.0 }
+  { text: "Anbulla Charitha...",                                                            start: 0,    end: 1.43  },
+  { text: "I heard today is your 21st birthday.",                                           start: 1.43,  end: 3.82  },
+  { text: "I hear you love Mumbai deeply, and dream of a strong, independent life.",         start: 3.82,  end: 9.85 },
+  { text: "Chasing your dreams in a big city takes courage. You have that strength.",        start: 9.85, end: 14.41 },
+  { text: "'Success is not about what you achieve, it's about who you become.'",            start: 14.41, end: 21.12 },
+  { text: "Keep smiling, keep dreaming, and may Mumbai welcome you as you always imagined.",start: 21.12, end: 26.62 },
+  { text: "Have a beautiful year ahead, Charitha. Stay stubborn, stay you.",                start: 26.62, end: 30.22 },
+  { text: "Happy Birthday! 🎂",                                                             start: 30.22, end: 31.33 }
 ];
 
 function setupVideoScreening() {
